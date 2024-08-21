@@ -345,5 +345,8 @@ yarn-debug.log*
 yarn-error.log*
 
 dataset/*.pdf
+dataset/*.csv
 dataset/*.json
 dataset/*.tar
+
+poetry.lock

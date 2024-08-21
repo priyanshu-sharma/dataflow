@@ -10,6 +10,10 @@ packages = [{include = "src"}]
 [tool.poetry.dependencies]
 python = "^3.12"
 black = "^24.8.0"
+pyspark = "^3.5.2"
+ipython = "^8.26.0"
+pandas = "^2.2.2"
+psycopg2-binary = "^2.9.9"
 
 
 [build-system]
