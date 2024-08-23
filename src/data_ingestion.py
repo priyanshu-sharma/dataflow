@@ -6,18 +6,19 @@ SELECT id, COUNT(*) FROM tip GROUP BY id HAVING COUNT(*) > 1;
 """
 """
 CREATE EXTERNAL TABLE tip (
-    id int,
-    install_ts timestamp,
+    id string,
+    install_ts string,
     user_id string,
     business_id string,
     text string,
-    `date` timestamp,
-    compliment_count int
+    `date` string,
+    compliment_count string
 )
 ROW FORMAT DELIMITED
 FIELDS TERMINATED BY '|'
 STORED AS TEXTFILE
-LOCATION '/user/hive/warehouse/tip';
+LOCATION '/user/hive/warehouse/tip'
+tblproperties ('serialization.last.column.takes.rest'='true');
 """
 
 """
@@ -25,11 +26,11 @@ SELECT id, COUNT(*) FROM users GROUP BY id HAVING COUNT(*) > 1;
 
 CREATE EXTERNAL TABLE users (
     id int,
-    install_ts timestamp,
+    install_ts string,
     user_id string,
     name string,
     review_count int,
-    yelping_since timestamp,
+    yelping_since string,
     useful int,
     funny int,
     cool int,
@@ -50,7 +51,8 @@ CREATE EXTERNAL TABLE users (
 ROW FORMAT DELIMITED
 FIELDS TERMINATED BY '|'
 STORED AS TEXTFILE
-LOCATION '/user/hive/warehouse/user';
+LOCATION '/user/hive/warehouse/user'
+tblproperties ('serialization.last.column.takes.rest'='true');
 """
 
 """
@@ -58,7 +60,7 @@ SELECT id, COUNT(*) FROM business GROUP BY id HAVING COUNT(*) > 1;
 
 CREATE EXTERNAL TABLE business (
     id int,
-    install_ts timestamp,
+    install_ts string,
     business_id string,
     name string,
     address string,
@@ -75,7 +77,8 @@ CREATE EXTERNAL TABLE business (
 ROW FORMAT DELIMITED
 FIELDS TERMINATED BY '|'
 STORED AS TEXTFILE
-LOCATION '/user/hive/warehouse/business';
+LOCATION '/user/hive/warehouse/business'
+tblproperties ('serialization.last.column.takes.rest'='true');
 """
 
 """
@@ -83,7 +86,7 @@ SELECT id, COUNT(*) FROM review GROUP BY id HAVING COUNT(*) > 1;
 
 CREATE EXTERNAL TABLE review (
     id int,
-    install_ts timestamp,
+    install_ts string,
     review_id string,
     user_id string,
     business_id string,
@@ -92,12 +95,13 @@ CREATE EXTERNAL TABLE review (
     funny int,
     cool int,
     text string,
-    `date` timestamp
+    `date` string
 )
 ROW FORMAT DELIMITED
 FIELDS TERMINATED BY '|'
 STORED AS TEXTFILE
-LOCATION '/user/hive/warehouse/review';
+LOCATION '/user/hive/warehouse/review'
+tblproperties ('serialization.last.column.takes.rest'='true');
 """
 
 import os

@@ -100,7 +100,7 @@ def clean_data():
         show_entire_null_row(df)
         df_clean = drop_null_values(df)
         show_entire_null_row(df_clean)
-        df_clean.write.option("delimiter", "|").csv("/user/hive/warehouse/{}/".format(table), header=True)
+        df_clean.write.option("delimiter", "|").csv("/user/clean_data/{}/".format(table), header=True)
         print("\n---------------------------------\n")
 
 clean_data()

@@ -349,4 +349,10 @@ dataset/*.csv
 dataset/*.json
 dataset/*.tar
 
-poetry.lock
+./poetry.lock
+
+df_business.java
+df_review.java
+df_tip.java
+df_user.java
+metastore_db/*
