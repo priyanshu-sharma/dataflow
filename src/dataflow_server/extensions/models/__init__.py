@@ -1,0 +1,1 @@
+from extensions.models.auto_timestamped_model import AutoTimestampedModel

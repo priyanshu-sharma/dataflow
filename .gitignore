@@ -356,3 +356,6 @@ df_review.java
 df_tip.java
 df_user.java
 metastore_db/*
+
+src/dataflow_server/scripts/dataset/*.csv
+results/*
