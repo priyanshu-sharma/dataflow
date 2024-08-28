@@ -1,4 +1,3 @@
-
 """
 SELECT CAST(id AS INT) AS id_int, COUNT(*) AS count
 FROM df_tip

@@ -146,9 +146,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CELERY_BROKER_URL = "amqp://guest:guest@localhost:5672//"
 CELERY_RESULT_BACKEND = 'redis://localhost:6379/1'
 
-CELERY_BEAT_SCHEDULE = {
-    
-}
+CELERY_BEAT_SCHEDULE = {}
 
 # Logging
 

@@ -116,4 +116,3 @@ def full_load():
     user_full_load(conn)
     business_full_load(conn)
     review_full_load(conn)
-

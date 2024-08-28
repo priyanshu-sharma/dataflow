@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 def divide_dataset():
     tables = ['tip', 'user', 'business', 'review']
     for table in tables:
