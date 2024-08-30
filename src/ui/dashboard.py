@@ -1,7 +1,4 @@
 import streamlit as st
-import plotly.express as px
-import plotly.graph_objects as go
-from utils import read_csvs
 
 
 def render_dashboard():
@@ -10,7 +7,7 @@ def render_dashboard():
     st.divider()
     st.balloons()
 
-    with st.container(height=400, border=False):
+    with st.container(height=420, border=False):
         st.markdown(
             """
         ##### *Documentation* - [Link](https://www.yelp.com/dataset/documentation/main)
@@ -37,39 +34,12 @@ def render_dashboard():
         """
         )
         st.divider()
-    st.page_link("pages/Business.py", label="Business", icon="1️⃣")
-    st.page_link("pages/Review.py", label="Review", icon="2️⃣")
-    st.page_link("pages/User.py", label="User", icon="1️⃣")
-    st.page_link("pages/Tip.py", label="Tip", icon="2️⃣")
+    st.page_link("pages/business.py")
+    st.page_link("pages/review.py")
+    st.page_link("pages/tip.py")
+    st.page_link("pages/user.py")
 
 
-data_dict = {
-    'review_business': {
-        'headers': ['business_name', 'review_count'],
-    },
-    'most_review_users': {
-        'headers': ['user_name', 'review_count'],
-    },
-    'average_stars_rating_by_city': {
-        'headers': ['city', 'average_stars'],
-    },
-    'business_with_most_useful_review': {
-        'headers': ['business_name', 'total_useful'],
-    },
-    'average_star_rating_by_state': {
-        'headers': ['state', 'average_stars'],
-    },
-    'highest_average_rating_business': {
-        'headers': ['city', 'business_name', 'average_stars'],
-    },
-    'common_compliement_given_to_user': {
-        'headers': ['hot', 'more', 'profile', 'cute', 'list', 'note', 'plain', 'cool', 'funny', 'writer', 'photos'],
-    },
-    'active_users': {
-        'headers': ['user_id', 'user_name', 'review_count', 'tip_count', 'total_activity'],
-    },
-}
-data = {key: read_csvs(key, value['headers']) for key, value in data_dict.items()}
 render_dashboard()
 
 

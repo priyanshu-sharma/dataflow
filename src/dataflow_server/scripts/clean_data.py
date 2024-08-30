@@ -110,7 +110,7 @@ def clean_data():
     for table in tables:
         print("\n---------------------------------\n")
         schema = table_schema_map[table]
-        hdfs_path = "/user/merged_data/{}/".format(table)
+        hdfs_path = "/user/raw_data/{}/".format(table)
         read_raw_data(schema, spark, hdfs_path)
         df = read_and_validate_data(schema, spark, hdfs_path)
         max_id = df.agg(F.max("id").alias("max_id")).collect()[0]["max_id"]

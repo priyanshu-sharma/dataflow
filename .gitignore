@@ -359,3 +359,4 @@ metastore_db/*
 
 src/dataflow_server/scripts/dataset/*.csv
 results/*
+output/*

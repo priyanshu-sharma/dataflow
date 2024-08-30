@@ -27,7 +27,7 @@ def tip_full_load(conn):
     os.system(
         f"sqoop import --connect jdbc:postgresql://localhost/dataflow --username postgres --password Password --table df_tip --target-dir /user/raw_data/tip --direct --fields-terminated-by '|' --input-fields-terminated-by ','"
     )
-    os.system(f"hdfs dfs -cat /user/raw_data/tip/part-m-00000 | head -n 10")
+    os.system(f"hdfs dfs -cat /user/raw_data/tip/part-m-00000 | tail -n 10")
 
 
 def user_full_load(conn):
@@ -54,7 +54,7 @@ def user_full_load(conn):
     os.system(
         f"sqoop import --connect jdbc:postgresql://localhost/dataflow --username postgres --password Password --table df_user --target-dir /user/raw_data/user --direct --fields-terminated-by '|' --input-fields-terminated-by ','"
     )
-    os.system(f"hdfs dfs -cat /user/raw_data/user/part-m-00000 | head -n 10")
+    os.system(f"hdfs dfs -cat /user/raw_data/user/part-m-00000 | tail -n 10")
 
 
 def business_full_load(conn):
@@ -81,7 +81,7 @@ def business_full_load(conn):
     os.system(
         f"sqoop import --connect jdbc:postgresql://localhost/dataflow --username postgres --password Password --table df_business --target-dir /user/raw_data/business --direct --fields-terminated-by '|' --input-fields-terminated-by ','"
     )
-    os.system(f"hdfs dfs -cat /user/raw_data/business/part-m-00000 | head -n 10")
+    os.system(f"hdfs dfs -cat /user/raw_data/business/part-m-00000 | tail -n 10")
 
 
 def review_full_load(conn):
@@ -107,7 +107,7 @@ def review_full_load(conn):
     os.system(
         f"sqoop import --connect jdbc:postgresql://localhost/dataflow --username postgres --password Password --table df_review --target-dir /user/raw_data/review --direct --fields-terminated-by '|' --input-fields-terminated-by ','"
     )
-    os.system(f"hdfs dfs -cat /user/raw_data/review/part-m-00000 | head -n 10")
+    os.system(f"hdfs dfs -cat /user/raw_data/review/part-m-00000 | tail -n 10")
 
 
 def full_load():
